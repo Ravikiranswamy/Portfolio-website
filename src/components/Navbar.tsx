@@ -1,8 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { Menu, X } from 'lucide-react';
 import { SITE } from '../data/portfolioData';
+
+const NAV_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+];
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,12 +41,7 @@ export const Navbar: React.FC = () => {
         </a>
 
         <div className="hidden md:flex items-center gap-8">
-          {[
-            { label: 'About', href: '#about' },
-            { label: 'Projects', href: '#projects' },
-            { label: 'Skills', href: '#skills' },
-            { label: 'Contact', href: '#contact' },
-          ].map((item) => (
+          {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -49,16 +53,48 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
 
-        {/* Action Button */}
-        <div className="hidden sm:block">
+        {/* Action Button & Mobile Toggle */}
+        <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="glass-red inline-block px-5 py-2 rounded-full text-white text-xs font-bold uppercase tracking-wider"
+            className="hidden sm:inline-block glass-red px-5 py-2 rounded-full text-white text-xs font-bold uppercase tracking-wider"
+          >
+            Let's Talk
+          </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            className="md:hidden glass-chip grid h-9 w-9 place-items-center rounded-xl text-gray-200 hover:text-white"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {menuOpen && (
+        <div className="md:hidden glass max-w-7xl mx-auto mt-2 rounded-2xl p-3 flex flex-col gap-1">
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              className="px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-[0.15em] text-gray-200 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+            className="sm:hidden glass-red mt-1 px-5 py-3 rounded-xl text-center text-white text-xs font-bold uppercase tracking-wider"
           >
             Let's Talk
           </a>
         </div>
-      </div>
+      )}
     </nav>
   );
 };
