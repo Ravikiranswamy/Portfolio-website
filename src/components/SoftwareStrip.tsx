@@ -10,7 +10,7 @@ const TOOLS = TECH_STACK.map((label) => {
 /** Software & tools shown as tall capsules (logo on top, name below). Edit TECH_STACK in src/data/portfolioData.ts. */
 
 export const SoftwareStrip: React.FC = () => (
-  <div className="relative w-full max-w-7xl mt-24 z-10 flex flex-col items-center">
+  <div className="relative w-full max-w-7xl z-10 flex flex-col items-center">
     <div className="red-halo" aria-hidden="true" />
     <span className="relative text-[#a31515] font-bold uppercase text-sm md:text-base tracking-[0.2em] mb-4">
       Languages &amp; Tools

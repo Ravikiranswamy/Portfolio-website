@@ -27,14 +27,14 @@ export const Navbar: React.FC = () => {
             {SITE.name.charAt(0)}
           </span>
           <span className="group-hover:text-red-500 transition-colors duration-300">
-            {SITE.name.slice(1)}.
+            {SITE.name.slice(1)}
           </span>
         </a>
 
         <div className="hidden md:flex items-center gap-8">
           {[
-            { label: 'Projects', href: '#projects' },
             { label: 'About', href: '#about' },
+            { label: 'Projects', href: '#projects' },
             { label: 'Skills', href: '#skills' },
             { label: 'Contact', href: '#contact' },
           ].map((item) => (

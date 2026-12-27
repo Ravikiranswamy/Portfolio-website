@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col items-center md:items-start gap-1">
           <a href="/" className="text-2xl font-black tracking-tight uppercase flex items-center">
             <span className="text-red-600 drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]">{SITE.name.charAt(0)}</span>
-            <span>{SITE.name.slice(1)}.</span>
+            <span>{SITE.name.slice(1)}</span>
           </a>
           <p className="text-[11px] text-gray-400 font-mono tracking-widest uppercase">
             {SITE.role}

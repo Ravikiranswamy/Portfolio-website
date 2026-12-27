@@ -77,9 +77,9 @@ export function App() {
       {/* Main Portfolio Sections */}
       <main className="relative z-10 w-full flex-1">
         <Hero />
+        <About />
         <Stats />
         <Projects onSelectProject={handleSelectProject} />
-        <About />
         <Skills />
         <Contact />
       </main>
