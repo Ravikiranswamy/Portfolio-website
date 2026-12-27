@@ -269,10 +269,11 @@ export const Hero: React.FC = () => {
         else sx = plateAspect / imgAspect;
         // slide the visible window so the subject stays centred when the plate is narrower than 16:9
         const shift = sx < 1 ? Math.min(0.5, Math.max(0, (SUBJECT_X - 0.5) / (1 - sx))) : 0;
+        const vOffset = 1 - sy; // anchor vertical crop to the top so the head never gets cut on wide screens
         for (let i = 0; i < pos.count; i++) {
           const u = (pos.getX(i) / plateW + 0.5) * sx + (1 - sx) / 2 + shift * (1 - sx);
-          const v = (pos.getY(i) / plateH + 0.5) * sy + (1 - sy) / 2;
-          uv.setXY(i, Math.min(1, Math.max(0, u)), v);
+          const v = (pos.getY(i) / plateH + 0.5) * sy + vOffset;
+          uv.setXY(i, Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v)));
         }
         uv.needsUpdate = true;
 

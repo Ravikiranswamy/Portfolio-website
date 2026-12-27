@@ -28,7 +28,7 @@ export const HERO = {
   secondaryButton: 'GET IN TOUCH',
   image: '/assets/hero-red-bg.jpg', // 1920x1080, subject on the RIGHT side
   imageAlt: 'Ravikiran',
-  imagePosition: '69% center', // CSS object-position fallback
+  imagePosition: '69% top', // CSS object-position fallback
 };
 
 /* ───────────── 3. LOADING SCREEN ───────────── */
