@@ -614,11 +614,6 @@ export const Hero: React.FC = () => {
               <h1 className="text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight leading-[0.88] uppercase drop-shadow-md">
                 {HERO.headline}
               </h1>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-3 text-white font-extrabold text-xs sm:text-base md:text-lg lg:text-xl uppercase tracking-wider mt-0.5">
-                <span>{HERO.roles[0]}</span>
-                <span className="hidden sm:inline text-[#ff2a3b] font-bold">/</span>
-                <span className="text-gray-200 sm:text-white">{HERO.roles[1]}</span>
-              </div>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg font-normal tracking-wide mt-1">
                 {HERO.tagline}
               </p>
