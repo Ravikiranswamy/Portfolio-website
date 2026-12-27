@@ -7,17 +7,17 @@ import * as THREE from 'three';
 
 export type Pt = [number, number];
 
-/* ── shared crack vertices ── */
-const V_TOP_A: Pt = [0.22, 0];
-const V_TOP_B: Pt = [0.515, 0];
-const V_TOP_C: Pt = [0.84, 0];
-const V_BOT_A: Pt = [0.34, 1];
-const V_BOT_B: Pt = [0.865, 1];
-const V_MID_A: Pt = [0.385, 0.72];
-const V_MID_B: Pt = [0.48, 0.62];
-const V_MID_C: Pt = [0.716, 0.49]; // the "centre" of the crack star
+/* ── shared crack vertices (desktop: shifted left of portrait so no crack crosses the face) ── */
+const V_TOP_A: Pt = [0.16, 0];
+const V_TOP_B: Pt = [0.38, 0];
+const V_TOP_C: Pt = [0.54, 0];
+const V_BOT_A: Pt = [0.18, 1];
+const V_BOT_B: Pt = [0.68, 1];
+const V_MID_A: Pt = [0.22, 0.72];
+const V_MID_B: Pt = [0.34, 0.62];
+const V_MID_C: Pt = [0.52, 0.70]; // junction sits in the dark area left of the portrait
 
-/** The five shards that tile the plate. */
+/** The five shards that tile the desktop plate (portrait sits cleanly in shard 3). */
 export const SHARD_POLYGONS: Pt[][] = [
   [[0, 0], V_TOP_A, V_MID_B, V_MID_A, V_BOT_A, [0, 1]],
   [V_TOP_A, V_TOP_B, V_MID_C, V_MID_B],
@@ -26,8 +26,27 @@ export const SHARD_POLYGONS: Pt[][] = [
   [V_MID_A, V_MID_B, V_MID_C, V_BOT_B, V_BOT_A],
 ];
 
+/* ── mobile crack vertices (swapped x/y in Hero.tsx for portrait plate) ── */
+const VM_TOP_A: Pt = [0.22, 0];
+const VM_TOP_B: Pt = [0.515, 0];
+const VM_TOP_C: Pt = [0.84, 0];
+const VM_BOT_A: Pt = [0.34, 1];
+const VM_BOT_B: Pt = [0.865, 1];
+const VM_MID_A: Pt = [0.385, 0.72];
+const VM_MID_B: Pt = [0.48, 0.62];
+const VM_MID_C: Pt = [0.716, 0.49];
+
+/** The five shards that tile the mobile portrait plate. */
+export const SHARD_POLYGONS_MOBILE: Pt[][] = [
+  [[0, 0], VM_TOP_A, VM_MID_B, VM_MID_A, VM_BOT_A, [0, 1]],
+  [VM_TOP_A, VM_TOP_B, VM_MID_C, VM_MID_B],
+  [VM_TOP_B, VM_TOP_C, VM_MID_C],
+  [VM_TOP_C, [1, 0], [1, 1], VM_BOT_B, VM_MID_C],
+  [VM_MID_A, VM_MID_B, VM_MID_C, VM_BOT_B, VM_BOT_A],
+];
+
 /** Vertices on the central crack that gently "breathe" while idle. */
-export const BREATHING_VERTICES: Pt[] = [V_MID_A, V_MID_B, V_MID_C];
+export const BREATHING_VERTICES: Pt[] = [V_MID_A, V_MID_B, V_MID_C, VM_MID_A, VM_MID_B, VM_MID_C];
 
 /** Spring constants for dragged shards. */
 export const SPRING = { stiffness: 85, damping: 14, maxOffsetRatio: 0.12 };

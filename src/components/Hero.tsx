@@ -7,6 +7,7 @@ import { HERO } from '../data/portfolioData';
 import {
   BREATHING_VERTICES,
   SHARD_POLYGONS,
+  SHARD_POLYGONS_MOBILE,
   type Spring,
   clampOffset,
   hasWebGL,
@@ -233,7 +234,7 @@ export const Hero: React.FC = () => {
       const t = reduceMotion ? 0 : performance.now() / 1000;
       const minSide = Math.min(plateW, plateH);
 
-      SHARD_POLYGONS.forEach((poly, idx) => {
+      (isMobile ? SHARD_POLYGONS_MOBILE : SHARD_POLYGONS).forEach((poly, idx) => {
         // wobble the shared crack vertices a touch so the glass feels alive
         const world: Pt[] = poly.map((p) => {
           let [px, py] = p;
