@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import { LOADER, ABOUT, HERO } from '../data/portfolioData';
+import { LOADER, HERO } from '../data/portfolioData';
 
 interface GlitchLoaderProps {
   onComplete: () => void;
@@ -10,7 +10,6 @@ const STATEMENT = LOADER.statement;
 const WORDS = STATEMENT.split(' ');
 const RED_WORDS = new Set(LOADER.redWords);
 const PRELOAD_ASSETS = [
-  ABOUT.portrait,
   HERO.image,
 ];
 const TIMEOUT_MS = 7000;

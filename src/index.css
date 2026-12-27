@@ -676,6 +676,17 @@ li {
   z-index: 1;
 }
 
+/* Shorter scroll distance for Projects on mobile (desktop stays 420vh) */
+.projects-section {
+  height: 420vh;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .projects-section {
+    height: 200vh;
+  }
+}
+
 /* Low-tier fallback */
 /* the glass halos extend a little past their elements; never let that create a sideways scrollbar */
 html, body { overflow-x: clip; }

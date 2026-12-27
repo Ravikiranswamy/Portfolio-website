@@ -453,18 +453,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     let viewH = 1;
     let gridInfo: ReturnType<typeof computeGridCells> | null = null;
 
-    const onResize = () => {
-      viewW = canvasWrap.clientWidth;
-      viewH = canvasWrap.clientHeight;
-      renderer.setSize(viewW, viewH, false);
-      camera.aspect = viewW / viewH;
-      camera.updateProjectionMatrix();
-      gridInfo = computeGridCells(cards.length, viewW, viewH, CONFIG.FOV, CONFIG.CAM_Z);
-    };
-
-    onResize();
-    window.addEventListener('resize', onResize);
-
     let scrollTarget = 0;
     let scrollCurrent = 0;
     let isSectionIntersecting = false;
@@ -477,7 +465,18 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
       scrollTarget = scrollRange > 0 ? Math.max(0, Math.min(1, -rect.top / scrollRange)) : 0;
     };
 
-    onScroll();
+    const onResize = () => {
+      viewW = canvasWrap.clientWidth;
+      viewH = canvasWrap.clientHeight;
+      renderer.setSize(viewW, viewH, false);
+      camera.aspect = viewW / viewH;
+      camera.updateProjectionMatrix();
+      gridInfo = computeGridCells(cards.length, viewW, viewH, CONFIG.FOV, CONFIG.CAM_Z);
+      onScroll();
+    };
+
+    onResize();
+    window.addEventListener('resize', onResize);
     window.addEventListener('scroll', onScroll, { passive: true });
 
     const stopAllVideos = () => {
@@ -610,7 +609,8 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
       if (!isSectionIntersecting || document.hidden) return;
 
-      scrollCurrent += (scrollTarget - scrollCurrent) * (1 - Math.exp(-7 * dt));
+      const scrollDamp = isMobile ? 14 : 7;
+      scrollCurrent += (scrollTarget - scrollCurrent) * (1 - Math.exp(-scrollDamp * dt));
       if (Math.abs(scrollTarget - scrollCurrent) < 1e-5) scrollCurrent = scrollTarget;
       cycleTime += dt;
 
@@ -792,7 +792,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
       </div>
     </section>
   ) : (
-    <section id="projects" ref={containerRef} className="relative w-full text-gray-100 border-t border-white/5" style={{ height: '420vh' }}>
+    <section id="projects" ref={containerRef} className="projects-section relative w-full text-gray-100 border-t border-white/5">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <div className="absolute inset-x-0 top-24 md:top-24 z-20 px-4 pointer-events-none">
           {headerContent}
