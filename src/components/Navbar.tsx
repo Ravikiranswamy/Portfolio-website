@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import { SITE } from '../data/portfolioData';
 
 const NAV_LINKS = [
@@ -53,8 +53,16 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
 
-        {/* Action Button & Mobile Toggle */}
+        {/* Action Buttons & Mobile Toggle */}
         <div className="flex items-center gap-2">
+          <a
+            href={SITE.resumeUrl}
+            download="Ravikiran-Resume.pdf"
+            className="hidden sm:inline-flex items-center gap-1.5 glass-chip px-4 py-2 rounded-full text-gray-200 hover:text-white text-xs font-bold uppercase tracking-wider"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            Resume
+          </a>
           <a
             href="#contact"
             className="hidden sm:inline-block glass-red px-5 py-2 rounded-full text-white text-xs font-bold uppercase tracking-wider"
@@ -86,6 +94,15 @@ export const Navbar: React.FC = () => {
               {item.label}
             </a>
           ))}
+          <a
+            href={SITE.resumeUrl}
+            download="Ravikiran-Resume.pdf"
+            onClick={() => setMenuOpen(false)}
+            className="sm:hidden glass-chip mt-1 px-5 py-3 rounded-xl inline-flex items-center justify-center gap-2 text-gray-100 text-xs font-bold uppercase tracking-wider"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download Resume
+          </a>
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}

@@ -19,12 +19,12 @@ const VERTEX_SHADER = /* glsl */ `
 
   void main() {
     vec3 p = position;
-    // idle organic drift
-    p.x += sin(uTime * (0.12 + aSeed * 0.2) + aSeed * 31.0) * (0.4 + aSeed * 0.6);
-    p.y += cos(uTime * (0.10 + aSeed * 0.18) + aSeed * 17.0) * (0.4 + aSeed * 0.6);
+    // gentle drift tied to scroll travel (stays still when static)
+    p.x += sin(uTravel * (0.04 + aSeed * 0.06) + aSeed * 31.0) * (0.4 + aSeed * 0.6);
+    p.y += cos(uTravel * (0.03 + aSeed * 0.05) + aSeed * 17.0) * (0.4 + aSeed * 0.6);
 
-    // forward travel, wrapped into [-uDepth, 6]
-    float z = p.z + uTravel + uTime * 0.25;
+    // forward travel driven only by scrolling, wrapped into [-uDepth, 6]
+    float z = p.z + uTravel;
     z = mod(z + uDepth, uDepth + 6.0) - uDepth;
     p.z = z;
 
@@ -53,13 +53,12 @@ const VERTEX_SHADER = /* glsl */ `
     }
 
     gl_Position = projectionMatrix * mv;
-    float pulse = 0.75 + 0.25 * sin(uTime * (0.6 + aSeed) + aSeed * 50.0);
     gl_PointSize = aSize * uPixelRatio * (1.0 + uSpeed * 0.6) * (60.0 / -mv.z) * (0.8 + near * near * 1.8);
 
     // fade in from far, fade out right before the camera
     float fadeFar = smoothstep(-uDepth, -uDepth + 14.0, z);
     float fadeNear = 1.0 - smoothstep(2.0, 5.5, z);
-    vAlpha = fadeFar * fadeNear * pulse * (0.35 + aSeed * 0.65) * (0.55 + near * 0.75);
+    vAlpha = fadeFar * fadeNear * (0.35 + aSeed * 0.65) * (0.55 + near * 0.75);
     vSeed = aSeed;
     vSize = aSize;
   }
@@ -74,7 +73,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 c = gl_PointCoord - 0.5;
     float d = length(c);
     float core = exp(-d * d * 60.0);
-    float halo = exp(-d * d * 7.0) * (0.35 + vSize * 0.04);
+    float halo = exp(-d * d * 12.0) * 0.22;
     float a = (core + halo) * vAlpha;
     if (a < 0.003) discard;
     vec3 col = mix(vec3(0.75, 0.03, 0.08), vec3(1.0, 0.32, 0.30), core * (0.4 + vSeed * 0.6));
@@ -120,7 +119,7 @@ export const ParticleField: React.FC = () => {
       positions[i * 3] = Math.cos(angle) * radius * 1.4 + (Math.random() - 0.5) * 4;
       positions[i * 3 + 1] = Math.sin(angle) * radius * 0.9 + (Math.random() - 0.5) * 4;
       positions[i * 3 + 2] = -Math.random() * 70;
-      sizes[i] = Math.random() < 0.06 ? 7 + Math.random() * 11 : 1.1 + Math.random() * 3.4;
+      sizes[i] = Math.random() < 0.04 ? 3.5 + Math.random() * 3.5 : 0.9 + Math.random() * 2.2;
       seeds[i] = Math.random();
     }
 

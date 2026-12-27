@@ -1,8 +1,9 @@
 import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Download, ExternalLink } from 'lucide-react';
 
-import { ABOUT } from '../data/portfolioData';
+import { ABOUT, SITE } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,6 +110,26 @@ export const About: React.FC = () => {
                     </span>
                   ))}
                 </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">
+                <a
+                  href={SITE.resumeUrl}
+                  download="Ravikiran-Resume.pdf"
+                  className="glass-red inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 rounded-full text-white text-xs md:text-sm font-bold uppercase tracking-wider"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download Resume
+                </a>
+                <a
+                  href={SITE.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-chip inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 rounded-full text-gray-200 hover:text-white text-xs md:text-sm font-bold uppercase tracking-wider"
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  View PDF
+                </a>
               </div>
 
             </div>

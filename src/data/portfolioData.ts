@@ -14,6 +14,7 @@ export const SITE = {
   // digits only, with country code, no + or spaces (e.g. 919876543210)
   phone: '916362452083',
   whatsappMessage: 'Hi, I visited your portfolio and would like to get in touch.',
+  resumeUrl: '/Ravikiran-Resume.pdf',
   available: true,
 };
 
